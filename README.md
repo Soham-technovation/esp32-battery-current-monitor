@@ -1,156 +1,194 @@
-# ESP32 Battery & Current Monitor
+﻿# Agentic Power-Aware Embedded Controller
 
-A team course project at IEM Kolkata (November 2026) to monitor LiPo battery voltage and load current with an ESP32.
+An ESP32-based battery-aware load controller for monitoring LiPo voltage and load current, displaying operating status on an OLED, and switching an external load with an N-channel MOSFET.
 
-<details open>
-<summary>Jump to a section</summary>
+**Institution:** Institute of Engineering & Management, Kolkata (University of Engineering & Management affiliation)
+**Course:** Microcontroller & Microprocessor, B.Tech. ECE, 5th Semester
+**Academic session:** 2026–2027
+**Project report:** `Multi_Agent_Embedded_Engineering_Project_Report.docx (1).pdf`
 
-[Overview](#overview-and-goal) · [Hardware](#hardware) · [System diagram](#system-overview) · [Sensing](#sensing-chain) · [Control logic](#control-logic) · [Wiring](#wiring-and-pins) · [Validation](#validation-and-bring-up) · [Build](#build-and-flash) · [Team](#team-and-my-contribution) · [TODOs](#remaining-todos)
+> ⚠️ This is an educational prototype, not a certified battery-management or safety system. Reported measurements are preliminary until independently calibrated and verified.
 
-</details>
+## Overview
 
-## Overview and Goal
+The controller samples battery voltage and an ACS712 current-sensor output, estimates the corresponding values, selects a displayed operating state, and controls an external load. “Agentic” describes deterministic, rule-based autonomous sensing and action in this project; it does not mean an LLM or machine-learning agent.
 
-The monitor reads battery voltage through an ADC resistor divider and load current through an ACS712-20A Hall-effect sensor. An I2C OLED presents status, while an LED and buzzer provide status indications. A logic-level MOSFET switches the load. The firmware uses rule-based state logic and locks out the load when battery voltage is low.
+## Features
 
-This repository is being prepared from the available project notes. **The ESP32 project firmware was not present in the inspected folder.** The existing `first.cpp` is a generic C++ console example, not monitor firmware; it has been left unchanged. Add the actual project code under `firmware/` before presenting this repository as a buildable implementation.
+- Battery-voltage monitoring through a resistor divider
+- Load-current estimation with ACS712ELC-20A
+- 128×64 I²C OLED status display
+- Three mode LEDs and buzzer feedback
+- Low-side N-channel MOSFET load switching
+- ACTIVE, NORMAL, and LOW POWER demonstration states
+- Independent 3.0 V load cutoff
+- 115200-baud serial diagnostics
 
-## System Overview
+## System architecture
 
-[![Conceptual ESP32 monitor system overview](docs/diagrams/system-overview.svg)](docs/diagrams/system-overview.svg)
+[![System architecture](docs/diagrams/figure-1-system-architecture.png)](docs/diagrams/figure-1-system-architecture.png)
 
-*Functional blocks only: this is not a wiring schematic. Exact connections, pins, and component values still need verification.*
+**Data flow:** LiPo battery → voltage divider and ACS712 → ESP32 ADC and firmware logic → OLED, LEDs, buzzer, and MOSFET → external load.
 
-## Hardware
+## Prototype
 
-| Component | Purpose |
-| --- | --- |
-| ESP32 | Reads sensor signals and runs the rule-based control logic |
-| LiPo battery | Battery under monitoring |
-| Resistor divider | Scales battery voltage for the ESP32 ADC |
-| ACS712-20A Hall current sensor | Measures load current |
-| Level-scaling resistor divider | Scales the ACS712 output for the ESP32 ADC |
-| I2C OLED display | Displays readings/status |
-| LED and buzzer | Status indicators |
-| Logic-level MOSFET | Switches the load |
+[![Completed prototype](docs/images/figure-3-prototype.png)](docs/images/figure-3-prototype.png)
 
-## Sensing Chain
+The photograph and circuit diagram below are from the project report and show the assembled educational prototype.
 
-[![Conceptual battery-voltage and current sensing chain](docs/diagrams/sensing-chain.svg)](docs/diagrams/sensing-chain.svg)
+[![Complete circuit diagram](docs/diagrams/figure-2-circuit-diagram.png)](docs/diagrams/figure-2-circuit-diagram.png)
 
-*Conceptual calculation flow only. It does not specify the project resistor values, ADC settings, or calibration timing.*
+## Components
 
-### Battery voltage
+| Component | Role |
+|---|---|
+| ESP32 DevKit | ADC sampling, I²C, GPIO control, state logic |
+| Single-cell 3.7 V nominal LiPo | Battery under monitoring; approximately 4.2 V full |
+| TP4056 module | Charging controller module; protection/load-sharing behavior must be verified for the exact board |
+| MT3608 boost module | 5 V supply rail; measure output before connection |
+| ACS712ELC-20A | Hall-effect load-current sensing |
+| SSD1306 128×64 OLED | Battery, current, mode, and load-status display |
+| Logic-level N-channel MOSFET | Low-side load switching |
+| 3 LEDs and buzzer | ACTIVE/NORMAL/LOW POWER feedback |
 
-The battery is connected to the ADC through a resistor divider. For an upper resistor `Rtop` and lower resistor `Rbottom`, the divider node voltage is:
+## Pin assignments
 
-<details>
-<summary>Show voltage conversion equations</summary>
+| Signal | ESP32 pin | Connection / notes |
+|---|---|---|
+| OLED SDA | GPIO21 | I²C data |
+| OLED SCL | GPIO22 | I²C clock |
+| Battery divider midpoint | GPIO35 | ADC input |
+| ACS712 output midpoint | GPIO34 | ADC input |
+| MOSFET gate | GPIO26 | 100–220 Ω series resistor; 10 kΩ gate-to-source pull-down |
+| ACTIVE LED | GPIO32 | Series current-limiting resistor |
+| NORMAL LED | GPIO33 | Series current-limiting resistor |
+| LOW-POWER LED | GPIO27 | Series current-limiting resistor |
+| Buzzer | GPIO14 | Use a transistor driver if GPIO current is unsafe |
 
-`Vadc = Vbattery * Rbottom / (Rtop + Rbottom)`
+## Wiring
 
-Recover the battery voltage from the ADC node voltage with:
+### Battery divider
 
-`Vbattery = Vadc * (Rtop + Rbottom) / Rbottom`
+- R1: 100 kΩ from battery positive to GPIO35 midpoint.
+- R2: 100 kΩ from GPIO35 midpoint to common ground.
+- Nominal reconstruction factor: **2.0**.
+- Battery negative and ESP32 ground must share a reference.
 
-</details>
+### ACS712 signal divider
 
-TODO: Fill in `Rtop`, `Rbottom`, the ESP32 ADC configuration/conversion used by the firmware, and any calibration factor. Confirm the divider and ADC input are within their allowed voltage ranges.
+- R3: 10 kΩ series/top resistor from ACS712 OUT to GPIO34.
+- R4: 20 kΩ from GPIO34 to ground.
+- Nominal reconstruction factor: **1.5**.
+- The ACS712 high-current terminals IP+ and IP− must carry the load current in series.
 
-### Load current
+### MOSFET and load
 
-The ACS712 produces an analog output that changes with current. A second divider scales that output before it reaches the ESP32 ADC. For scaling resistors `Rscale_top` and `Rscale_bottom`:
+- Low-side arrangement: load positive → supply, load negative → MOSFET drain, MOSFET source → common ground.
+- Confirm the exact MOSFET pinout and datasheet.
+- Use flyback protection for inductive loads.
+- Verify LED resistors and buzzer drive capacity.
 
-<details>
-<summary>Show current conversion equations</summary>
+## Firmware behavior
 
-`Vadc = Vsensor * Rscale_bottom / (Rscale_top + Rscale_bottom)`
-
-`Vsensor = Vadc * (Rscale_top + Rscale_bottom) / Rscale_bottom`
-
-Current is calculated relative to the zero-current output voltage:
-
-`I = (Vsensor - Vzero) / Sensitivity`
-
-</details>
-
-TODO: Fill in both scaling-resistor values, the ACS712 sensitivity used (with its source/variant), the ADC conversion details, and the expected current sign convention.
-
-### Zero-offset calibration
-
-With no load current flowing, sample the ACS712 output multiple times and average the samples. Treat that average as `Vzero`. Subtract `Vzero` from later sensor readings before converting the difference to current; this compensates for the sensor's zero-current output offset. The exact sample count and when calibration runs must be confirmed from the firmware.
-
-TODO: Record the implemented sample count, calibration timing, measured zero-current ADC/voltage value, and whether the firmware stores or recalculates the offset.
-
-## Control Logic
-
-The known behavior is rule-based state logic with a low-voltage load lockout. The diagram below is conceptual; replace the state labels and recovery path with the exact implementation once the firmware is added.
+The Arduino-framework implementation uses `analogReadMilliVolts()` to obtain ADC pin voltages and averages samples to reduce short-term noise. It initializes GPIO and I²C, calibrates the ACS712 at zero current, reads both sensors, updates the mode and load cutoff, then refreshes the OLED, LEDs, buzzer, and serial output.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Monitoring
-    Monitoring --> LoadLockedOut: Battery voltage below threshold
-    LoadLockedOut --> Monitoring: TODO: confirmed recovery condition
-    Monitoring --> Monitoring: Battery voltage at/above threshold
+    [*] --> Active
+    Active --> Normal: midpoint falls below 3.0 V
+    Normal --> LowPower: midpoint falls to 1.5 V
+    LowPower --> Normal: midpoint rises above 1.6 V
+    Normal --> Active: midpoint rises to 3.0 V
 ```
 
-TODO: Document the lockout threshold, the state names, the MOSFET/indicator behavior in each state, and the condition for leaving lockout. Do not fill these from assumptions; read them from the firmware or project measurements.
+The demonstration bands apply **at the measured/reconstructed battery voltage**:
 
-## Wiring and Pins
+| Battery voltage | Displayed state | Load policy |
+|---|---|---|
+| ≤ 1.5 V | LOW POWER | disabled by lockout |
+| 1.6–2.9 V | NORMAL | disabled because voltage is below 3.0 V cutoff |
+| ≥ 3.0 V | ACTIVE | enabled subject to duty control |
+| 1.5–1.6 V or 2.9–3.0 V | previous state retained | remains subject to cutoff |
 
-| Signal / device | ESP32 pin or connection | Notes |
-| --- | --- | --- |
-| Battery divider output | TODO | ADC pin not available in inspected files |
-| ACS712 scaled output | TODO | ADC pin not available in inspected files |
-| OLED SDA | TODO | I2C pin not available in inspected files |
-| OLED SCL | TODO | I2C pin not available in inspected files |
-| LED | TODO | Pin not available in inspected files |
-| Buzzer | TODO | Pin not available in inspected files |
-| MOSFET gate/control | TODO | Pin not available in inspected files |
-| Grounds and power rails | TODO | Add the verified wiring and supply details |
+The independent cutoff is 3.0 V. One-second timing gives 100% on-time in ACTIVE, 60% in NORMAL, and 20% in LOW POWER. These are demonstration rules, not LiPo state-of-charge or safe-discharge limits.
 
-The system overview above shows functional relationships only. TODO: Add a verified wiring diagram with actual pin assignments under `docs/diagrams/` and a clear photo of the assembled hardware under `docs/images/` when available.
+## Calculations
 
-## Validation and Bring-Up
+**Battery voltage:**
 
-During bring-up, the displayed battery voltage did not match the real value. The ADC divider node was probed, a wiring error was found, and the wiring was corrected. Add the verified measurements below to document the before/after behavior; no readings were included in the available project notes.
+`Vbattery = VGPIO35 × 2.0`
 
-| Test point / condition | Multimeter reference | Displayed reading | Difference / notes |
-| --- | --- | --- | --- |
-| Before wiring correction | TODO | TODO | TODO |
-| After wiring correction | TODO | TODO | TODO |
+**ACS712 reconstructed output:**
 
-TODO: Record units, measurement conditions, meter reference points, and readings. Add any additional validation procedure and observed results only after testing.
+`Vsensor = VGPIO34 × 1.5`
 
-## Build and Flash
+**ACS712 current:**
 
-The available `first.cpp` is a generic desktop console program and does not identify the ESP32 framework, board configuration, dependencies, or flashing process. Build and flash instructions cannot be inferred reliably until the actual firmware is added.
+`I = (Vsensor - Vzero) / 0.100` amperes
 
-- TODO: Identify the framework and toolchain (Arduino IDE, PlatformIO, or other).
-- TODO: Add the exact board/target and required libraries.
-- TODO: Add verified build and upload steps, including any required configuration.
+For the nominal ACS712ELC-20A sensitivity of 100 mV/A. A 25 mV difference from zero represents an illustrative 0.25 A and is not a certified measurement. Always calibrate with zero current through the sensor and verify with a reference ammeter.
 
-## What I Learned
+## Preliminary testing observations
 
-- A displayed sensor value should be checked against the physical signal at the ADC input; probing the divider node helped locate the voltage mismatch.
-- Divider ratios and ADC input scaling are part of the measurement chain and must be verified together.
-- A zero-current baseline is needed to account for the ACS712 output offset when calculating current.
-- A low-voltage lockout can be represented as an explicit rule in the load-control state logic.
+| Test | Acceptance / reference | Observed result |
+|---|---|---|
+| MT3608 | 3.7 V input / 5.0 V output | 3.7 V input and 5.0 V output measured |
+| OLED | stable display and correct I²C address | working |
+| LEDs | assigned GPIO operation | working; one faulty LED replaced |
+| MOSFET | ON/OFF switching, no excessive heating | ON/OFF switching successful |
+| Battery divider | midpoint close to half battery voltage | corrected after an earlier wiring mismatch |
+| ACS712 zero current | near 0 A after calibration | approximately 0.02 A |
+| ACS712 loaded current | compare with reference ammeter | ACS712 approximately 0.25 A; reference approximately 0.26 A |
+| Safety cutoff | MOSFET OFF below cutoff | MOSFET OFF below cutoff |
 
-## Team and My Contribution
+These observations require repeatability tests and calibrated reference measurements. A brief 0.25 A result can indicate actual load current or sensor/ADC offset.
 
-Team: 5 students, IEM Kolkata. Course project, November 2026.
+## Build and software
 
-My contribution: **TODO: Describe the specific hardware, firmware, testing, or documentation work you personally completed.**
+- Framework: Arduino for ESP32
+- Libraries: Adafruit GFX and Adafruit SSD1306
+- Serial monitor: 115200 baud
+- The actual project firmware was not present in the repository inspected for this README. `first.cpp` is only a generic C++ console example and is not ESP32 firmware.
 
-## Remaining TODOs
+Before uploading firmware:
 
-- [ ] Add the actual ESP32 firmware under `firmware/`; confirm the existing console example is not project firmware.
-- [ ] Add project and hardware photos under `docs/images/`.
-- [ ] Add a verified wiring diagram with actual pin assignments under `docs/diagrams/`.
-- [ ] Fill in divider values, ADC configuration/scaling, ACS712 sensitivity, calibration details, lockout threshold, state behavior, and recovery condition.
-- [ ] Read the real pin assignments from the firmware and complete the wiring/pin table.
-- [ ] Record multimeter reference and displayed readings before and after the wiring correction.
-- [ ] Identify the framework, board target, dependencies, and verified build/flash steps.
-- [ ] Describe your personal contribution to the five-person team.
-- [ ] Replace the MIT license holder placeholder in `LICENSE`.
+1. Install the ESP32 board package in Arduino IDE.
+2. Install Adafruit GFX and Adafruit SSD1306.
+3. Configure the target ESP32 DevKit board.
+4. Verify ADC pins and I²C address.
+5. Add and upload the project firmware.
+
+## Safety and limitations
+
+- Do not intentionally discharge a LiPo to the 1.5 V demonstration threshold.
+- Verify TP4056 protection/load-sharing behavior and MT3608 output before connection.
+- Verify the exact MOSFET part, pinout, gate threshold, current rating, and thermal performance.
+- ESP32 ADC readings vary by board and require multimeter calibration.
+- The ACS712 offset and sensitivity require calibration against a reference meter.
+- Use flyback protection for inductive loads and suitable LED resistors or drivers.
+- Disconnect power before changing wiring; avoid short circuits and exposed battery terminals.
+
+## Team
+
+- Debargho Dutta
+- Swaralipi Mukherjee
+- Soham Khan
+- Paridhi Khandelwal
+- Jit Debnath
+
+Roll numbers: 103, 104, 105, 112, 113 (not in a corresponding team listing order above).
+
+## Future improvements
+
+- Add hardware PWM for motors or fans
+- Add averaging and validated overcurrent cutoff
+- Implement hysteresis and low-pass filtering
+- Use a battery fuel-gauge IC
+- Add SD-card or wireless telemetry
+- Add temperature sensing
+- Use a suitable battery protection and power-path design
+- Validate every mode with a current-limited bench supply
+
+## License
+
+See [LICENSE](LICENSE). The report and repository should retain the applicable institutional and personal contribution acknowledgements.`n
