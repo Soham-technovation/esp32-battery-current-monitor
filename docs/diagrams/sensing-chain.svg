@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">Battery voltage and current sensing chains</title>
+  <desc id="description">Conceptual measurement flow showing battery voltage scaled by a resistor divider, and ACS712 current output scaled then adjusted by a zero-current baseline before conversion to current.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536675"/>
+    </marker>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #142a36; }
+      .sub { font: 16px Arial, sans-serif; fill: #526773; }
+      .lane { font: 700 13px Arial, sans-serif; letter-spacing: 1px; fill: #526773; }
+      .boxTitle { font: 700 16px Arial, sans-serif; fill: #142a36; }
+      .boxText { font: 14px Arial, sans-serif; fill: #526773; }
+      .formula { font: 14px Consolas, monospace; fill: #142a36; }
+      .formulaSmall { font: 11px Consolas, monospace; fill: #142a36; }
+      .line { fill: none; stroke: #536675; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1280" height="640" rx="20" fill="#f2f6f5"/>
+  <text x="52" y="58" class="title">Sensing chain</text>
+  <text x="52" y="88" class="sub">Conceptual signal processing · resistor values and ADC conversion remain TODO</text>
+
+  <text x="54" y="137" class="lane">BATTERY VOLTAGE</text>
+  <rect x="52" y="154" width="190" height="120" rx="12" fill="#ffffff" stroke="#9ab4a7" stroke-width="2"/>
+  <text x="147" y="196" text-anchor="middle" class="boxTitle">Battery</text>
+  <text x="147" y="226" text-anchor="middle" class="boxText">Vbattery</text>
+  <rect x="286" y="154" width="220" height="120" rx="12" fill="#e2f1e9" stroke="#72a88b" stroke-width="2"/>
+  <text x="396" y="190" text-anchor="middle" class="boxTitle">Resistor divider</text>
+  <text x="396" y="222" text-anchor="middle" class="formula">Vadc = Vbattery *</text>
+  <text x="396" y="246" text-anchor="middle" class="formula">Rbottom / (Rtop + Rbottom)</text>
+  <rect x="550" y="154" width="190" height="120" rx="12" fill="#ffffff" stroke="#72a88b" stroke-width="2"/>
+  <text x="645" y="196" text-anchor="middle" class="boxTitle">ESP32 ADC</text>
+  <text x="645" y="226" text-anchor="middle" class="boxText">scaled input Vadc</text>
+  <rect x="784" y="154" width="444" height="120" rx="12" fill="#e3eceb" stroke="#72a88b" stroke-width="2"/>
+  <text x="1006" y="194" text-anchor="middle" class="boxTitle">Recover battery voltage</text>
+  <text x="1006" y="230" text-anchor="middle" class="formula">Vbattery = Vadc * (Rtop + Rbottom) / Rbottom</text>
+  <path d="M243 214 H276" class="line"/>
+  <path d="M507 214 H540" class="line"/>
+  <path d="M741 214 H774" class="line"/>
+
+  <text x="54" y="327" class="lane">LOAD CURRENT</text>
+  <rect x="52" y="344" width="190" height="120" rx="12" fill="#ffffff" stroke="#d1a878" stroke-width="2"/>
+  <text x="147" y="386" text-anchor="middle" class="boxTitle">ACS712-20A</text>
+  <text x="147" y="416" text-anchor="middle" class="boxText">sensor output Vsensor</text>
+  <rect x="286" y="344" width="220" height="120" rx="12" fill="#fff0db" stroke="#d1a878" stroke-width="2"/>
+  <text x="396" y="380" text-anchor="middle" class="boxTitle">Level-scaling divider</text>
+  <text x="396" y="410" text-anchor="middle" class="formulaSmall">Vadc = Vsensor * Rscale_bottom</text>
+  <text x="396" y="434" text-anchor="middle" class="formulaSmall">/ (Rscale_top + Rscale_bottom)</text>
+  <rect x="550" y="344" width="190" height="120" rx="12" fill="#ffffff" stroke="#d1a878" stroke-width="2"/>
+  <text x="645" y="386" text-anchor="middle" class="boxTitle">ESP32 ADC</text>
+  <text x="645" y="416" text-anchor="middle" class="boxText">convert to Vsensor</text>
+  <rect x="784" y="344" width="220" height="120" rx="12" fill="#fff0db" stroke="#d1a878" stroke-width="2"/>
+  <text x="894" y="380" text-anchor="middle" class="boxTitle">Subtract baseline</text>
+  <text x="894" y="416" text-anchor="middle" class="formula">Vsensor - Vzero</text>
+  <rect x="1048" y="344" width="180" height="120" rx="12" fill="#ffffff" stroke="#d1a878" stroke-width="2"/>
+  <text x="1138" y="386" text-anchor="middle" class="boxTitle">Calculate current</text>
+  <text x="1138" y="410" text-anchor="middle" class="formulaSmall">I = (Vsensor - Vzero) /</text>
+  <text x="1138" y="434" text-anchor="middle" class="formulaSmall">Sensitivity</text>
+  <path d="M243 404 H276" class="line"/>
+  <path d="M507 404 H540" class="line"/>
+  <path d="M741 404 H774" class="line"/>
+  <path d="M1005 404 H1038" class="line"/>
+
+  <rect x="52" y="512" width="1176" height="82" rx="12" fill="#e3eceb"/>
+  <text x="76" y="546" class="boxTitle">Zero-offset baseline</text>
+  <text x="76" y="574" class="boxText">Average sensor output with no load current to estimate Vzero; subtract it before applying the sensor sensitivity.</text>
+  <text x="1000" y="546" class="boxText">Sample count and timing: TODO</text>
+  <text x="1000" y="574" class="boxText">Sensitivity value/source: TODO</text>
+</svg>

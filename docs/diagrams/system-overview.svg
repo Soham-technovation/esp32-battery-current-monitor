@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 650" role="img" aria-labelledby="title description">
+  <title id="title">ESP32 battery and current monitor system overview</title>
+  <desc id="description">Conceptual functional diagram showing battery voltage and load current measurement paths entering an ESP32, with display, status indicator, buzzer, and MOSFET load-control outputs. It is not a wiring schematic.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#536675"/>
+    </marker>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #142a36; }
+      .sub { font: 16px Arial, sans-serif; fill: #526773; }
+      .label { font: 700 13px Arial, sans-serif; letter-spacing: 1px; fill: #526773; }
+      .boxTitle { font: 700 17px Arial, sans-serif; fill: #142a36; }
+      .boxSub { font: 14px Arial, sans-serif; fill: #526773; }
+      .chipTitle { font: 700 22px Arial, sans-serif; fill: #ffffff; }
+      .chipSub { font: 15px Arial, sans-serif; fill: #dce8ed; }
+      .line { fill: none; stroke: #536675; stroke-width: 3; marker-end: url(#arrow); }
+      .bus { fill: none; stroke: #536675; stroke-width: 3; }
+    </style>
+  </defs>
+  <rect width="1280" height="650" rx="20" fill="#f2f6f5"/>
+  <text x="52" y="58" class="title">ESP32 Battery &amp; Current Monitor</text>
+  <text x="52" y="88" class="sub">Functional overview · exact wiring, pins, and component values are not specified here</text>
+
+  <text x="54" y="139" class="label">MEASUREMENT INPUTS</text>
+  <rect x="52" y="158" width="205" height="130" rx="12" fill="#ffffff" stroke="#9ab4a7" stroke-width="2"/>
+  <text x="74" y="198" class="boxTitle">Battery voltage</text>
+  <text x="74" y="226" class="boxSub">LiPo battery signal</text>
+  <text x="74" y="250" class="boxSub">measured through divider</text>
+
+  <rect x="302" y="158" width="215" height="130" rx="12" fill="#e2f1e9" stroke="#72a88b" stroke-width="2"/>
+  <text x="324" y="198" class="boxTitle">Resistor divider</text>
+  <text x="324" y="226" class="boxSub">scales voltage for</text>
+  <text x="324" y="250" class="boxSub">the ESP32 ADC</text>
+  <path d="M258 223 H294" class="line"/>
+
+  <rect x="52" y="342" width="205" height="142" rx="12" fill="#ffffff" stroke="#d1a878" stroke-width="2"/>
+  <text x="74" y="382" class="boxTitle">Load current</text>
+  <text x="74" y="410" class="boxSub">sensed by ACS712-20A</text>
+  <text x="74" y="434" class="boxSub">Hall current sensor</text>
+
+  <rect x="302" y="342" width="215" height="142" rx="12" fill="#fff0db" stroke="#d1a878" stroke-width="2"/>
+  <text x="324" y="382" class="boxTitle">Level scaling</text>
+  <text x="324" y="410" class="boxSub">divider scales sensor</text>
+  <text x="324" y="434" class="boxSub">output for the ADC</text>
+  <text x="324" y="462" class="boxSub">zero-offset calibration</text>
+  <path d="M258 413 H294" class="line"/>
+
+  <rect x="620" y="222" width="260" height="208" rx="18" fill="#176b68"/>
+  <text x="750" y="286" text-anchor="middle" class="chipTitle">ESP32</text>
+  <text x="750" y="320" text-anchor="middle" class="chipSub">ADC readings</text>
+  <text x="750" y="345" text-anchor="middle" class="chipSub">rule-based state logic</text>
+  <text x="750" y="382" text-anchor="middle" class="chipSub">low-voltage load lockout</text>
+  <path d="M518 223 H612" class="line"/>
+  <path d="M518 413 H612" class="line"/>
+
+  <text x="942" y="139" class="label">DISPLAY AND CONTROL</text>
+  <path d="M881 326 H918 V213" class="bus"/>
+  <path d="M918 213 V168 H950" class="line"/>
+  <path d="M918 253 H950" class="line"/>
+  <path d="M918 338 H950" class="line"/>
+  <path d="M918 438 H950" class="line"/>
+  <path d="M918 168 V438" class="bus"/>
+
+  <rect x="960" y="142" width="270" height="54" rx="10" fill="#ffffff" stroke="#9ab4a7" stroke-width="2"/>
+  <text x="984" y="176" class="boxTitle">I2C OLED display</text>
+  <rect x="960" y="226" width="270" height="54" rx="10" fill="#ffffff" stroke="#9ab4a7" stroke-width="2"/>
+  <text x="984" y="260" class="boxTitle">LED status indicator</text>
+  <rect x="960" y="311" width="270" height="54" rx="10" fill="#ffffff" stroke="#d1a878" stroke-width="2"/>
+  <text x="984" y="345" class="boxTitle">Buzzer status indicator</text>
+  <rect x="960" y="395" width="270" height="86" rx="10" fill="#ffffff" stroke="#176b68" stroke-width="2"/>
+  <text x="984" y="430" class="boxTitle">Logic-level MOSFET</text>
+  <text x="984" y="456" class="boxSub">switches the load</text>
+
+  <rect x="52" y="544" width="1178" height="58" rx="10" fill="#e3eceb"/>
+  <text x="74" y="579" class="sub">Concept only: no pin map or physical wiring is implied. See the TODOs for details to verify from the firmware and hardware.</text>
+</svg>

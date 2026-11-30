@@ -2,11 +2,24 @@
 
 A team course project at IEM Kolkata (November 2026) to monitor LiPo battery voltage and load current with an ESP32.
 
+<details open>
+<summary>Jump to a section</summary>
+
+[Overview](#overview-and-goal) · [Hardware](#hardware) · [System diagram](#system-overview) · [Sensing](#sensing-chain) · [Control logic](#control-logic) · [Wiring](#wiring-and-pins) · [Validation](#validation-and-bring-up) · [Build](#build-and-flash) · [Team](#team-and-my-contribution) · [TODOs](#remaining-todos)
+
+</details>
+
 ## Overview and Goal
 
 The monitor reads battery voltage through an ADC resistor divider and load current through an ACS712-20A Hall-effect sensor. An I2C OLED presents status, while an LED and buzzer provide status indications. A logic-level MOSFET switches the load. The firmware uses rule-based state logic and locks out the load when battery voltage is low.
 
 This repository is being prepared from the available project notes. **The ESP32 project firmware was not present in the inspected folder.** The existing `first.cpp` is a generic C++ console example, not monitor firmware; it has been left unchanged. Add the actual project code under `firmware/` before presenting this repository as a buildable implementation.
+
+## System Overview
+
+[![Conceptual ESP32 monitor system overview](docs/diagrams/system-overview.svg)](docs/diagrams/system-overview.svg)
+
+*Functional blocks only: this is not a wiring schematic. Exact connections, pins, and component values still need verification.*
 
 ## Hardware
 
@@ -23,9 +36,16 @@ This repository is being prepared from the available project notes. **The ESP32 
 
 ## Sensing Chain
 
+[![Conceptual battery-voltage and current sensing chain](docs/diagrams/sensing-chain.svg)](docs/diagrams/sensing-chain.svg)
+
+*Conceptual calculation flow only. It does not specify the project resistor values, ADC settings, or calibration timing.*
+
 ### Battery voltage
 
 The battery is connected to the ADC through a resistor divider. For an upper resistor `Rtop` and lower resistor `Rbottom`, the divider node voltage is:
+
+<details>
+<summary>Show voltage conversion equations</summary>
 
 `Vadc = Vbattery * Rbottom / (Rtop + Rbottom)`
 
@@ -33,11 +53,16 @@ Recover the battery voltage from the ADC node voltage with:
 
 `Vbattery = Vadc * (Rtop + Rbottom) / Rbottom`
 
+</details>
+
 TODO: Fill in `Rtop`, `Rbottom`, the ESP32 ADC configuration/conversion used by the firmware, and any calibration factor. Confirm the divider and ADC input are within their allowed voltage ranges.
 
 ### Load current
 
 The ACS712 produces an analog output that changes with current. A second divider scales that output before it reaches the ESP32 ADC. For scaling resistors `Rscale_top` and `Rscale_bottom`:
+
+<details>
+<summary>Show current conversion equations</summary>
 
 `Vadc = Vsensor * Rscale_bottom / (Rscale_top + Rscale_bottom)`
 
@@ -46,6 +71,8 @@ The ACS712 produces an analog output that changes with current. A second divider
 Current is calculated relative to the zero-current output voltage:
 
 `I = (Vsensor - Vzero) / Sensitivity`
+
+</details>
 
 TODO: Fill in both scaling-resistor values, the ACS712 sensitivity used (with its source/variant), the ADC conversion details, and the expected current sign convention.
 
@@ -82,7 +109,7 @@ TODO: Document the lockout threshold, the state names, the MOSFET/indicator beha
 | MOSFET gate/control | TODO | Pin not available in inspected files |
 | Grounds and power rails | TODO | Add the verified wiring and supply details |
 
-Add the verified wiring diagram under `docs/diagrams/` and a clear hardware photo under `docs/images/` when available.
+The system overview above shows functional relationships only. TODO: Add a verified wiring diagram with actual pin assignments under `docs/diagrams/` and a clear photo of the assembled hardware under `docs/images/` when available.
 
 ## Validation and Bring-Up
 
@@ -118,12 +145,12 @@ My contribution: **TODO: Describe the specific hardware, firmware, testing, or d
 
 ## Remaining TODOs
 
-- Add the actual ESP32 firmware under `firmware/`; confirm the existing console example is not project firmware.
-- Add project and hardware photos under `docs/images/`.
-- Add a verified wiring diagram under `docs/diagrams/`.
-- Fill in divider values, ADC configuration/scaling, ACS712 sensitivity, calibration details, lockout threshold, state behavior, and recovery condition.
-- Read the real pin assignments from the firmware and complete the wiring/pin table.
-- Record multimeter reference and displayed readings before and after the wiring correction.
-- Identify the framework, board target, dependencies, and verified build/flash steps.
-- Describe your personal contribution to the five-person team.
-- Replace the MIT license holder placeholder in `LICENSE`.
+- [ ] Add the actual ESP32 firmware under `firmware/`; confirm the existing console example is not project firmware.
+- [ ] Add project and hardware photos under `docs/images/`.
+- [ ] Add a verified wiring diagram with actual pin assignments under `docs/diagrams/`.
+- [ ] Fill in divider values, ADC configuration/scaling, ACS712 sensitivity, calibration details, lockout threshold, state behavior, and recovery condition.
+- [ ] Read the real pin assignments from the firmware and complete the wiring/pin table.
+- [ ] Record multimeter reference and displayed readings before and after the wiring correction.
+- [ ] Identify the framework, board target, dependencies, and verified build/flash steps.
+- [ ] Describe your personal contribution to the five-person team.
+- [ ] Replace the MIT license holder placeholder in `LICENSE`.
