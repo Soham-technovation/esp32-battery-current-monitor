@@ -1,0 +1,23 @@
+# Arduino IDE / Arduino CLI
+.arduino/
+arduino/
+*.ino.cpp
+
+# PlatformIO
+.pio/
+
+# Common build outputs
+build/
+*.o
+*.d
+*.elf
+*.bin
+*.hex
+*.map
+*.exe
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
