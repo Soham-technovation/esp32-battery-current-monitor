@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14",
+  "counts": {
+    "total_discovered": 0,
+    "new_opportunities": 0,
+    "eligible_opportunities": 0,
+    "high_priority": 0,
+    "paid_internships": 0,
+    "remote_opportunities": 0,
+    "applications_prepared": 0,
+    "applications_submitted": 0,
+    "deadlines_approaching": 0
+  },
+  "top_opportunities": [],
+  "important_actions": [
+    "Configure approved opportunity feeds or add a manually verified listing.",
+    "Review and verify the official application source.",
+    "Update the profile academic score where applicable.",
+    "Upload resumes for each technical specialization.",
+    "Check approaching deadlines each day."
+  ],
+  "notice": "This sample contains no invented opportunities."
+}

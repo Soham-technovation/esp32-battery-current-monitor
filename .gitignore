@@ -21,3 +21,11 @@ build/
 Thumbs.db
 *.swp
 *.swo
+
+# CareerPilot runtime data and uploaded resumes
+careerpilot/data/
+careerpilot/.env
+
+# Python caches
+__pycache__/
+*.py[cod]
