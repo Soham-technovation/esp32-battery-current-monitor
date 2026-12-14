@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CareerPilot AI</title>
+  <style>
+    :root{--bg:#f4f7fb;--panel:#fff;--ink:#17233c;--muted:#68758a;--line:#dde5ef;--brand:#315bea;--brand2:#7b61ff;--green:#17855e;--yellow:#9a6700;--red:#c33d4b;--nav:#111827}
+    [data-theme="dark"]{--bg:#0c1320;--panel:#131d2d;--ink:#eef3ff;--muted:#9daac0;--line:#29364a;--nav:#090e18}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}
+    .shell{display:grid;grid-template-columns:224px 1fr;min-height:100vh}.sidebar{background:var(--nav);color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}.brand{font-size:20px;font-weight:800;margin:4px 8px 28px}.brand span{color:#86a1ff}.nav a{display:flex;gap:10px;padding:11px 12px;color:#b9c4d7;text-decoration:none;border-radius:8px;margin:3px 0;font-size:14px}.nav a.active,.nav a:hover{background:#1d293b;color:#fff}.main{padding:24px 28px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.top h1{margin:0;font-size:24px}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:9px 12px;cursor:pointer}.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.small{padding:6px 8px;font-size:12px}.iconbtn{width:38px;height:38px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.kpi .label{color:var(--muted);font-size:12px}.kpi .value{font-size:26px;font-weight:800;margin-top:7px}.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:12px;margin-top:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.card h3{margin:0 0 14px;font-size:15px}.bars{display:flex;flex-direction:column;gap:10px}.barrow{display:grid;grid-template-columns:120px 1fr 32px;align-items:center;gap:8px;font-size:12px}.track{height:8px;border-radius:20px;background:var(--bg);overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--brand),var(--brand2))}.tablecard{margin-top:12px}.toolbar{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}.toolbar input,.toolbar select,.modal input,.modal textarea,.modal select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:9px}.toolbar input{width:280px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;border-bottom:1px solid var(--line);padding:10px 8px}td{padding:12px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.badge{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700}.green{background:#dff5ea;color:var(--green)}.yellow{background:#fff1c7;color:var(--yellow)}.red{background:#ffe3e5;color:var(--red)}.unknown{background:#edf1f6;color:var(--muted)}.match{font-weight:800;color:var(--brand)}.modal-backdrop{display:none;position:fixed;inset:0;background:#07101bd9;z-index:10;padding:30px}.modal-backdrop.open{display:block}.modal{max-width:760px;margin:auto;background:var(--panel);border-radius:14px;padding:20px;max-height:calc(100vh - 60px);overflow:auto}.modal h2{margin-top:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}.formgrid .wide{grid-column:1/-1}.modal textarea{min-height:90px}.notice{font-size:12px;color:var(--muted);line-height:1.5}.empty{padding:30px;text-align:center;color:var(--muted)}@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.shell{grid-template-columns:74px 1fr}.sidebar{padding:20px 10px}.brand{font-size:0}.brand:after{content:"CP";font-size:18px}.nav a{font-size:0;justify-content:center}.nav a:before{content:"•";font-size:18px}.nav a span{display:none}}@media(max-width:640px){.shell{display:block}.sidebar{position:fixed;z-index:5;bottom:0;top:auto;width:100%;height:58px;padding:7px}.brand{display:none}.nav{display:flex}.nav a{flex:1;margin:0;min-width:0}.main{padding:16px 12px 76px}.top h1{font-size:19px}.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.toolbar input{width:100%}.formgrid{grid-template-columns:1fr}.actions .btn:not(.primary){display:none}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"><div class="brand">Career<span>Pilot</span></div><nav class="nav">
+    <a class="active" href="#"><span>Dashboard</span></a><a href="#opportunities"><span>Opportunities</span></a>
+    <a href="#applications"><span>Applications</span></a><a href="#resumes"><span>Resume Library</span></a>
+    <a href="#reports"><span>Reports</span></a>
+  </nav></aside>
+  <main class="main">
+    <header class="top"><div><h1>Career Intelligence</h1><div class="notice">Soham Khan · B.Tech ECE · Class of 2028</div></div><div class="actions">
+      <button class="btn iconbtn" id="theme" title="Toggle theme">◐</button>
+      <button class="btn" id="profileBtn">Edit profile</button><button class="btn primary" id="manualBtn">+ Add opportunity</button>
+    </div></header>
+    <section class="kpis" id="kpis"></section>
+    <section class="grid">
+      <div class="card"><h3>Opportunities by location</h3><div class="bars" id="locationChart"></div></div>
+      <div class="card"><h3>Internship vs job</h3><div class="bars" id="typeChart"></div></div>
+    </section>
+    <section class="card tablecard" id="opportunities">
+      <div class="toolbar"><input id="search" placeholder="Search company, role or description"><select id="eligibilityFilter"><option value="">All eligibility</option><option>GREEN</option><option>YELLOW</option><option>RED</option><option>UNKNOWN</option></select><div><button class="btn small" id="feedBtn">Add feed</button><button class="btn small" id="csvBtn">CSV</button><button class="btn small" id="xlsxBtn">Excel</button></div></div>
+      <div class="tablewrap"><table><thead><tr><th>Opportunity</th><th>Location</th><th>Deadline</th><th>Match</th><th>Eligibility</th><th>Source</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal" id="modalContent"></div></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function badge(v){const c=String(v).toLowerCase()==='green'?'green':String(v).toLowerCase()==='yellow'?'yellow':String(v).toLowerCase()==='red'?'red':'unknown';return `<span class="badge ${c}">${v||'UNKNOWN'}</span>`}
+function openModal(html){$('#modalContent').innerHTML=html;$('#modal').classList.add('open')}function closeModal(){$('#modal').classList.remove('open')}
+$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeModal()});
+$('#theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+async function loadDashboard(){
+ const d=await (await fetch('/api/dashboard')).json();
+ const k=d.kpis; $('#kpis').innerHTML=[
+ ['Total opportunities',k.total],['New today',k.new_today],['Currently open',k.currently_open],['Eligible opportunities',k.eligible],
+ ['High match',k.high_match],['Paid internships',k.paid_internships],['Applications submitted',k.applications_submitted],['Upcoming deadlines',k.upcoming_deadlines]
+ ].map(([l,v])=>`<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div></div>`).join('');
+ renderBars('#locationChart',d.charts.locations);renderBars('#typeChart',d.charts.classifications);
+}
+function renderBars(sel,items){const max=Math.max(1,...items.map(x=>x.value));$(sel).innerHTML=items.slice(0,7).map(x=>`<div class="barrow"><span title="${x.name}">${x.name.length>15?x.name.slice(0,15)+'…':x.name}</span><div class="track"><div class="fill" style="width:${100*x.value/max}%"></div></div><b>${x.value}</b></div>`).join('')||'<div class="empty">No data yet</div>'}
+async function loadRows(){
+ const p=new URLSearchParams();if($('#search').value)p.set('search',$('#search').value);if($('#eligibilityFilter').value)p.set('eligibility',$('#eligibilityFilter').value);
+ const d=await (await fetch('/api/opportunities?'+p)).json();
+ $('#rows').innerHTML=d.opportunities.map(o=>`<tr><td><b>${esc(o.title)}</b><br><span class="notice">${esc(o.company)}</span></td><td>${esc(o.location||'Not specified')}</td><td>${esc(o.deadline||'Not specified')}</td><td><span class="match">${o.match_score}%</span></td><td>${badge(o.eligibility)}</td><td>${esc(o.source_reliability)}</td><td><button class="btn small" onclick="detail('${o.id}')">View</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No opportunities found</td></tr>';
+}
+function esc(v){const d=document.createElement('div');d.textContent=String(v??'');return d.innerHTML}
+let searchTimer;$('#search').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(loadRows,250)};$('#eligibilityFilter').onchange=loadRows;
+$('#xlsxBtn').onclick=()=>location.href='/api/export/xlsx';$('#csvBtn').onclick=()=>location.href='/api/export/csv';
+$('#feedBtn').onclick=()=>openModal(`<h2>Add RSS/Atom discovery feed</h2><div class="formgrid"><label class="wide">Source name<input id="feedName" value="User-configured feed"></label><label class="wide">HTTPS feed URL<input id="feedUrl" placeholder="https://..."></label></div><p class="notice">Only public HTTPS RSS/Atom feeds are accepted. Listings remain unverified until you confirm an official source.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="runFeed()">Import feed</button></div>`);
+async function runFeed(){const name=$('#feedName').value,url=$('#feedUrl').value;try{const r=await fetch('/api/discovery/feed?name='+encodeURIComponent(name)+'&url='+encodeURIComponent(url),{method:'POST'}),d=await r.json();if(!r.ok)throw Error(d.detail);closeModal();loadDashboard();loadRows();alert(`Discovered ${d.discovered}; added ${d.new}; duplicates skipped ${d.duplicates_skipped}.`)}catch(e){alert(e.message)}}
+$('#manualBtn').onclick=()=>openModal(`<h2>Add an opportunity</h2><div class="formgrid">
+<label>Company<input id="company" required></label><label>Job title<input id="title" required></label>
+<label class="wide">Official application URL<input id="official" placeholder="https://"></label><label>Source URL<input id="source"></label><label>Location<input id="location" value="Not specified"></label>
+<label>Category<input id="category" value="Not specified"></label><label>Internship/Job<select id="classification"><option>Not specified</option><option>Internship</option><option>Full-time</option></select></label>
+<label>Work mode<select id="workmode"><option>Not specified</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></label><label>Deadline<input id="deadline" placeholder="YYYY-MM-DD"></label>
+<label>Stipend<input id="stipend" value="Not specified"></label><label>Duration<input id="duration" value="Not specified"></label>
+<label class="wide">Required skills (comma separated)<input id="skills" placeholder="Python, Embedded C"></label><label class="wide">Description<textarea id="description">Not specified</textarea></label>
+<label>Status<select id="status"><option>needs_verification</option><option>open</option><option>closed</option><option>expired</option></select></label><label>Source reliability<select id="reliability"><option>C</option><option>B</option><option>A</option></select></label><label class="wide">Source evidence URL<input id="evidence" placeholder="Official or source page URL"></label>
+</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveOpportunity()">Save opportunity</button></div>`);
+async function saveOpportunity(){const v=id=>$(id).value;const body={title:v('#title'),company:v('#company'),official_url:v('#official'),source_url:v('#source')||null,location:v('#location'),category:v('#category'),classification:v('#classification'),work_mode:v('#workmode'),deadline:v('#deadline'),stipend:v('#stipend'),duration:v('#duration'),required_skills:v('#skills').split(',').map(s=>s.trim()).filter(Boolean),description:v('#description'),status:v('#status'),source_reliability:v('#reliability'),source_evidence:v('#evidence')||'Not provided'};try{const r=await fetch('/api/opportunities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),d=await r.json();if(!r.ok)throw Error(d.detail);closeModal();loadDashboard();loadRows()}catch(e){alert(e.message)}}
+async function detail(id){const o=await (await fetch('/api/opportunities/'+id)).json();openModal(`<h2>${esc(o.title)}</h2><p><b>${esc(o.company)}</b> · ${esc(o.location)} · ${badge(o.eligibility)} · <span class="match">${o.match_score}% match</span></p><div class="notice">${esc(o.description)}</div><h3>Eligibility</h3><p>${esc(o.eligibility_reason)}</p><h3>Application strategy</h3><p>${esc(o.match_notes)}</p><p class="notice">Status: ${esc(o.status||'needs_verification')}. Evidence: ${esc(o.source_evidence||'Not provided')}. This record has not been submitted automatically.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="window.open('${esc(o.official_url)}','_blank')">Open official application</button><button class="btn" onclick="applicationMaterials('${o.id}')">Generate materials</button><button class="btn" onclick="verifyOpportunity('${o.id}')">Record verification</button><button class="btn" onclick="markApplied('${o.id}')">Mark as applied</button></div>`)}
+function verifyOpportunity(id){openModal(`<h2>Record listing verification</h2><div class="formgrid"><label>Status<select id="verifyStatus"><option>open</option><option>closed</option><option>expired</option><option>needs_verification</option></select></label><label>Source class<select id="verifyClass"><option>C</option><option>B</option><option>A</option></select></label><label class="wide">Evidence URL<input id="verifyEvidence" placeholder="https://official-company-careers-page.example"></label><label class="wide">Verifier note<textarea id="verifyNote"></textarea></label></div><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn primary" onclick="saveVerification('${id}')">Save verification</button></div>`)}
+async function saveVerification(id){const body={status:$('#verifyStatus').value,evidence_url:$('#verifyEvidence').value,source_reliability:$('#verifyClass').value,verifier_note:$('#verifyNote').value||'No verifier note supplied'};const r=await fetch('/api/opportunities/'+id+'/verification',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),d=await r.json();if(!r.ok){alert(d.detail);return}closeModal();loadDashboard();loadRows()}
+async function markApplied(id){const confirmReceived=confirm('Did you manually submit this application and receive a confirmation?');if(!confirmReceived)return;try{const r=await fetch('/api/opportunities/'+id+'/application',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'Applied',confirmation_received:true,date_applied:new Date().toISOString().slice(0,10)})});if(!r.ok){const d=await r.json();throw Error(d.detail)}closeModal();loadDashboard();loadRows()}catch(e){alert(e.message)}}
+$('#profileBtn').onclick=async()=>{const d=await (await fetch('/api/profile')).json(),p=d.profile;openModal(`<h2>Edit career profile</h2><div class="formgrid"><label>Name<input id="pname" value="${esc(p.name)}"></label><label>Expected graduation<input id="py" type="number" value="${p.graduation_year}"></label><label>Degree<input id="pdegree" value="${esc(p.degree)}"></label><label>Branch<input id="pbranch" value="${esc(p.branch)}"></label><label>Institution<input id="pinstitution" value="${esc(p.institution)}"></label><label>Current year<input id="pyear" value="${esc(p.current_year)}"></label><label class="wide">Skills (comma separated)<textarea id="pskills">${esc(p.skills.join(', '))}</textarea></label><label class="wide">Preferred locations (comma separated)<input id="plocations" value="${esc(p.preferred_locations.join(', '))}"></label></div><div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn primary" onclick="saveProfile()">Save profile</button></div>`)}
+async function saveProfile(){const p={name:$('#pname').value,graduation_year:Number($('#py').value),degree:$('#pdegree').value,branch:$('#pbranch').value,institution:$('#pinstitution').value,current_year:$('#pyear').value,skills:$('#pskills').value.split(',').map(s=>s.trim()).filter(Boolean),preferred_locations:$('#plocations').value.split(',').map(s=>s.trim()).filter(Boolean),country:'India',interests:['RF and Microwave Engineering','Embedded and Electronics','VLSI and Semiconductor','Software and AI','DSP','Telecom R&D','Data centre operations','Electronics R&D','Semiconductor research'],academic_score:null,academic_score_type:'CGPA'};await fetch('/api/profile',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:p})});closeModal();loadDashboard();loadRows()}
+async function applicationsView(){
+ const d=await (await fetch('/api/applications')).json();
+ openModal(`<h2>Application pipeline</h2><div class="tablewrap"><table><thead><tr><th>Company</th><th>Position</th><th>Status</th><th>Match</th></tr></thead><tbody>${d.applications.map(a=>`<tr><td>${esc(a.company)}</td><td>${esc(a.title)}</td><td>${esc(a.status)}</td><td>${a.match_score}%</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No applications yet</td></tr>'}</tbody></table></div>`);
+}
+async function resumesView(){
+ const d=await (await fetch('/api/resumes')).json();
+ openModal(`<h2>Resume library</h2>${d.resumes.map(r=>`<div class="card" style="margin:8px 0"><b>${esc(r.original_name)}</b><br><span class="notice">${esc(r.category)}</span></div>`).join('')||'<p class="notice">No resumes uploaded.</p>'}<form id="resumeForm" onsubmit="uploadResume(event)"><div class="formgrid"><label class="wide">PDF or DOCX<input type="file" id="resumeFile" accept=".pdf,.docx" required></label><label class="wide">Category<select id="resumeCategory"><option>RF and Antenna Engineering</option><option>Core ECE and Embedded Systems</option><option>FPGA and Digital Design</option><option>Software Engineering</option><option>AI/ML and Data Science</option><option>Data Centre Operations</option></select></label></div><button class="btn primary" type="submit">Upload resume</button></form>`);
+}
+async function uploadResume(event){
+ event.preventDefault();const file=$('#resumeFile').files[0];if(!file)return;
+ const data=new FormData();data.append('file',file);
+ const r=await fetch('/api/resumes?category='+encodeURIComponent($('#resumeCategory').value),{method:'POST',body:data}),d=await r.json();
+ if(!r.ok){alert(d.detail);return}closeModal();resumesView();
+}
+async function reportView(){
+ const r=await (await fetch('/api/reports/daily')).json();
+ openModal(`<h2>Daily report · ${esc(r.date)}</h2><div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px">${Object.entries(r.counts).map(([k,v])=>`<div class="kpi"><div class="label">${esc(k.replaceAll('_',' '))}</div><div class="value">${v}</div></div>`).join('')}</div><h3>Top opportunities</h3>${r.top_opportunities.map(o=>`<p><b>${esc(o.company)} — ${esc(o.position)}</b><br><span class="notice">${esc(o.eligibility_reason)}</span></p>`).join('')||'<p class="notice">No high-priority opportunities available.</p>'}<h3>Important actions</h3><ol>${r.important_actions.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`);
+}
+$$('.nav a').forEach(a=>{
+ a.onclick=e=>{
+  e.preventDefault();
+  if(a.textContent.includes('Applications'))applicationsView();
+  else if(a.textContent.includes('Resume'))resumesView();
+  else if(a.textContent.includes('Reports'))reportView();
+ };
+});
+function downloadText(name,text){const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function applicationMaterials(id){
+ const d=await (await fetch('/api/opportunities/'+id+'/materials')).json();
+ openModal(`<h2>Application materials</h2><p class="notice">${esc(d.disclaimer)}</p><p><b>Recommended resume:</b> ${esc(d.recommended_resume)}</p><h3>Tailored application note</h3><textarea style="width:100%;height:180px">${esc(d.tailored_application_note)}</textarea><h3>Cover letter</h3><textarea style="width:100%;height:180px">${esc(d.cover_letter)}</textarea><h3>Recruiter email</h3><textarea style="width:100%;height:160px">${esc(d.recruiter_email)}</textarea><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" onclick='downloadText("CareerPilot_Cover_Letter.txt",document.querySelectorAll(".modal textarea")[1].value)'>Download cover letter</button><button class="btn" onclick='downloadText("CareerPilot_Recruiter_Email.txt",document.querySelectorAll(".modal textarea")[2].value)'>Download email</button><button class="btn primary" onclick='location.href="/api/opportunities/${id}/materials/tailored-resume.txt"'>Download complete application draft</button></div>`);
+}
+loadDashboard();loadRows();
+</script>
+</body>
+</html>
